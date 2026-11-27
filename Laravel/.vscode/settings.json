@@ -1,0 +1,8 @@
+{
+  "chat.editor.preferCopilotHarness": true,
+  "chat.defaultToCopilotHarness": true,
+  "chat.hookFilesLocations": {
+    "+": true
+  },
+  "chat.extensionUnification.enabled": false
+}

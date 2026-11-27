@@ -1,0 +1,86 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  background: #f4f7fb;
+  font-family: "Arial", sans-serif;
+}
+
+#registerForm {
+  width: 400px;
+  padding: 30px;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
+
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* ::before       ← CSS creates this
+use it with css with out id or class in html */
+
+#registerForm::before {
+  content: "Create Account";
+  font-size: 30px;
+  font-weight: bold;
+  text-align: center;
+  color: #222;
+  margin-bottom: 10px;
+}
+
+#registerForm input {
+  height: 40px;
+  padding: 0px 15px;
+  font-size: 16px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  outline: none;
+  transition: all 0.2s ease;
+}
+
+#registerForm input:focus {
+  border-color: blue;
+
+  /* box-shadow = creates a shadow around the input */
+  box-shadow: 0 0 5px rgba(0, 0, 255, 0.2);
+}
+
+#registerBtn {
+  padding: 10px 20px;
+  border: none;
+
+  /* make the corners round */
+  border-radius: 6px;
+
+  background: blue;
+  color: #fff;
+  font-size: 16px;
+
+  /* You can click this ☝ */
+  cursor: pointer;
+
+  transition: all 0.2s ease;
+}
+
+#registerBtn:hover {
+  background: darkblue;
+
+  /* transform = move the button up by 2px */
+  transform: translateY(-2px);
+}
+
+@media (max-width: 500px) {
+  #registerForm {
+    width: 90%;
+    padding: 20px;
+  }
+}

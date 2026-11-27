@@ -1,0 +1,22 @@
+.login-page {
+  width: 400px;
+  margin: 100px auto;
+  padding: 30px;
+  background: white;
+  border-radius: 10px;
+}
+
+.login-page h1 {
+  text-align: center;
+}
+
+.login-page input {
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 15px;
+}
+
+.login-page button {
+  width: 100%;
+  padding: 10px;
+}

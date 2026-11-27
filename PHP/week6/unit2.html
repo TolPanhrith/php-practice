@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+
+    <style>
+        .complete{
+            text-decoration: line-through;
+            color: gray;
+        }
+
+        .btn-delete{
+            color: red;
+            margin-left: 30px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Todo list use jquery</h1>
+
+    <input type="text" placeholder="input your task" id="taskInput">
+    <button id="addTask">Add</button>
+
+    <ul id="taskList"></ul>
+
+</body>
+
+<script>
+
+$(document).ready(function(){
+
+    $('#addTask').click(function(){
+
+        let taskText = $('#taskInput').val()
+
+        if(taskText.trim() !== ''){
+
+            $('#taskList').append(
+                `<li>
+                    ${taskText}
+                    <span class="btn-delete">x</span>
+                </li>`
+            )
+
+            $('#taskInput').val("")
+        }
+
+    })
+
+    $('#taskInput').keypress(function(e){
+
+        // console.log(e.which)
+
+        if(e.which == 13){
+
+            $('#addTask').click()
+
+        }
+
+    })
+
+    $('#taskList').on('click','li',function(){
+
+        $(this).toggleClass('complete')
+
+    })
+
+    $('#taskList').on('click','.btn-delete',function(e){
+
+        e.stopPropagation()
+
+        $(this).parent().remove()
+
+    })
+
+})
+
+</script>
+
+</html>

@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+</head>
+<body>
+    <form action="" id="form">
+        <button type="submit" id="loadData">LoadData</button>
+        <div class="" id="taskList"></div>
+    </form>
+</body>
+
+    <script>
+        $(document).ready(function(){
+            $('#form').submit(function(e){
+                e.preventDefault();
+                $.ajax({
+                    url: 'get_products.php',
+                    method:'GET',
+                    dataType: 'json',
+
+                    success:function(res){
+                        let html ="<ul>"
+
+                        $.each(res , function(index,value){
+                            html += `<li>${value.name}-${value.price}</li>`
+                        })
+                        html +="</ul>"
+                        $('#taskList').html(html)
+                    }
+                })
+            })
+        })
+    </script>
+</html>

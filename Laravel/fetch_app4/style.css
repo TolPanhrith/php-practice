@@ -1,0 +1,283 @@
+
+/* =========================
+   General
+========================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #f4f6f9;
+    color: #333;
+    padding: 40px;
+}
+
+/* =========================
+   Top Bar
+========================= */
+.top-bar {
+    max-width: 1200px;
+    margin: 0 auto 20px;
+    display: flex;
+    justify-content: flex-end;
+}
+
+.add-pro {
+    background: #2563eb;
+    color: white;
+    border: none;
+    padding: 12px 22px;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.add-pro:hover {
+    background: #1d4ed8;
+    transform: translateY(-1px);
+}
+
+/* =========================
+   Table
+========================= */
+table {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    border-collapse: collapse;
+    background: white;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+}
+
+thead {
+    background: #1e293b;
+    color: white;
+}
+
+th,
+td {
+    padding: 16px 18px;
+    text-align: left;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+th {
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+td {
+    font-size: 15px;
+}
+
+tbody tr:hover {
+    background: #f8fafc;
+}
+
+tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* =========================
+   Action Buttons
+========================= */
+td button {
+    border: none;
+    padding: 8px 13px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 13px;
+    margin-right: 5px;
+}
+
+.edit-btn {
+    background: #f59e0b;
+    color: white;
+}
+
+.edit-btn:hover {
+    background: #d97706;
+}
+
+.delete-btn {
+    background: #ef4444;
+    color: white;
+}
+
+.delete-btn:hover {
+    background: #dc2626;
+}
+
+/* =========================
+   Modal Background
+========================= */
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.6);
+
+    justify-content: center;
+    align-items: center;
+
+    padding: 20px;
+}
+
+/* =========================
+   Modal Form
+========================= */
+.modal form {
+    width: 100%;
+    max-width: 500px;
+    background: white;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+
+    position: relative;
+}
+
+.modal form::before {
+    content: "Add Product";
+    display: block;
+    font-size: 24px;
+    font-weight: 700;
+    margin-bottom: 25px;
+    color: #1e293b;
+}
+
+/* =========================
+   Close Button
+========================= */
+#close {
+    position: absolute;
+    top: 12px;
+    right: 18px;
+
+    color: #64748b;
+    font-size: 28px !important;
+    font-weight: bold;
+
+    transition: 0.2s;
+}
+
+#close:hover {
+    color: #ef4444;
+}
+
+/* =========================
+   Inputs
+========================= */
+.modal input,
+.modal textarea {
+    width: 100%;
+    padding: 12px 14px;
+    margin-bottom: 15px;
+
+    border: 1px solid #d1d5db;
+    border-radius: 7px;
+
+    font-size: 15px;
+    font-family: inherit;
+
+    outline: none;
+    transition: 0.2s;
+}
+
+.modal input:focus,
+.modal textarea:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+.modal textarea {
+    height: 100px;
+    resize: vertical;
+}
+
+/* =========================
+   Save Button
+========================= */
+.modal form button[type="submit"] {
+    width: 100%;
+    padding: 13px;
+
+    background: #2563eb;
+    color: white;
+
+    border: none;
+    border-radius: 7px;
+
+    font-size: 15px;
+    font-weight: 600;
+
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.modal form button[type="submit"]:hover {
+    background: #1d4ed8;
+}
+
+/* =========================
+   Responsive
+========================= */
+@media (max-width: 768px) {
+    body {
+        padding: 20px;
+    }
+
+    table {
+        display: block;
+        overflow-x: auto;
+        white-space: nowrap;
+    }
+
+    th,
+    td {
+        padding: 12px;
+    }
+
+    .modal form {
+        padding: 25px 20px;
+    }
+}
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+.add-pro:hover {
+    background: #1d4ed8;
+    transform: translateY(-1px);
+}
+
+tbody tr:hover {
+    background: #f8fafc;
+}
+
+.edit-btn:hover {
+    background: #d97706;
+}
+
+.delete-btn:hover {
+    background: #dc2626;
+}
+
+#close:hover {
+    color: #ef4444;
+}
+
+.modal input:focus,
+.modal textarea:focus {
+    border-color: #2563eb;
+}

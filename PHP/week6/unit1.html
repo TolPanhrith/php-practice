@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js" integrity="sha512-v2CJ7UaYy4JwqLDIrZUI/4hqeoQieOmAZNXBeQyjo21dadnwR+8ZaIJVT8EE2iyI61OV8e6M8PP2/4hpQINQ/g==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+</head>
+<style>
+    .active{
+        background-color: yellow !important;
+    }
+</style>
+<body>
+    <div id="demo" class="demo">?</div>
+    <ul>
+        <li>home</li>
+        <li>About</li>
+        <li>Contact</li>
+    </ul>
+    <div class="box"></div>
+    <button id="btn">hide/show</button>
+
+    <input type="text" id="input">
+    <h1 id="txt">...</h1>
+
+    <div id="demo2"></div>
+</body>
+<script>
+
+    let demo = document.getElementById('demo')
+    // demo.addEventListener('click', ()=>{})
+
+    // demo.style.backgroundColor = "red"
+    // demo.style.width = "200px"
+    // demo.style.height = "200px"
+
+    // Object.assign(target, source)
+    //target will revive object from source
+    // Object.assign(demo.style, {
+    //     backgroundColor : "red",
+    //     width: '200px',
+    //     height: "200px",
+    // })
+
+    // demo.classList.add('active')
+    let p = document.createElement('p')
+
+    $(document).ready(function(){
+        // $('#demo')
+        $('ul li')
+        $("#demo").click(function(){
+            $('#demo').text("hello")
+        })
+
+        let box = $('.box').css({
+            backgroundColor : "red",
+            width: '200px',
+            height: "200px",
+        })
+
+        $('#btn').click(function(){
+            // box.toggle(300)
+            box.toggleClass('active')
+        })
+        let txt = $('#txt')
+
+        $('#input').keyup(function () {
+            let input2 = $('#input').val()
+            txt.text(input2)
+        })
+
+        let p = $('<p class="p">welcome</p>')
+
+        $('#demo2').append(p)
+
+        $('#demo2').on('click', 'p', function () {
+            $(this).remove()
+        })
+
+    })
+</script>
+</html>

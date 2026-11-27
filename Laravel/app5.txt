@@ -1,0 +1,2 @@
+You need php artisan storage:link because Laravel stores uploaded files in a private storage location, 
+but your browser needs a public path to display them

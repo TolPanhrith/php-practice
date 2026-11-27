@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Product Management</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <input type="text" name="" id="searchInput" placeholder="Search Product...">
+
+    <div class="top-bar">
+        <button onclick="showModal()" id="add-pro" class="add-pro">
+            Add Product
+        </button>
+    </div>
+
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Price</th>
+                <th>Stock</th>
+                <th>Images</th>
+                <th>Description</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+
+        <tbody id="tableData">
+        </tbody>
+    </table>
+
+    <!-- Modal -->
+    <div class="modal" id="modal">
+
+        <!-- IMPORTANT: id="form" -->
+        <form id="form">
+
+            <!-- Hidden ID for update -->
+            <input type="hidden" id="product_id">
+
+            <div onclick="closeModal()" id="close">
+                &times;
+            </div>
+
+            <input type="text" id="name" placeholder="Name">
+
+            <input type="number" id="price" placeholder="Price">
+
+            <input type="number" id="stock" placeholder="Stock">
+
+            <input type="file" id="images" multiple placeholder="Images">
+
+            <textarea id="description" placeholder="Description"></textarea>
+
+            <button type="submit">
+                Save Product
+            </button>
+
+        </form>
+    </div>
+
+    <!-- Axios MUST come before script.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/axios/1.19.0/axios.min.js"></script>
+
+    <script src="script.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,78 @@
+<!doctype html>
+<html>
+<head>
+    <title>Contact Form AJAX</title>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+
+    <style>
+        .error {
+            color: red;
+            font-size: 13px;
+        }
+        #serverMessage {
+            padding: 10px;
+            margin-top: 10px;
+        }
+        .success-msg {
+            background: #d4edda;
+            color: #155724;
+        }
+        .error-msg {
+            background: #f8d7da;
+            color: #721c24;
+        }
+    </style>
+</head>
+<body>
+    <h2>Contact Form</h2>
+    <form id="contactForm">
+        <input type="text" name="name" id="name" placeholder="name" />
+        <span class="error" id="nameError"></span><br />
+
+        <input type="email" name="email" id="email" placeholder="email" />
+        <span class="error" id="emailError"></span><br />
+
+        <textarea name="message" id="message" placeholder="message"></textarea>
+        <span class="error" id="messageError"></span><br />
+
+        <button type="submit">send message</button>
+    </form>
+    <div id="serverMessage"></div>
+
+    <script>
+        $(document).ready(function () {
+            $("#contactForm").submit(function (event) {
+                event.preventDefault();
+
+                // clear error old message
+                $(".error").text("");
+                $("#serverMessage").removeClass("success-msg error-msg").text("");
+
+                $.ajax({
+                    url: "contact.php",
+                    method: "POST",
+                    data: $(this).serialize(), // serialize use to get data from form
+                    dataType: "json",
+                    success: function (response) {
+                        if (response.success) {
+                            $("#serverMessage")
+                                .addClass("success-msg")
+                                .text(response.message);
+                            $("#contactForm")[0].reset(); // clear form
+                        }
+                    },
+                    error: function (xhr) {
+                        // 422 = validation error from server
+                        let response = JSON.parse(xhr.responseText);
+                        if (response.error) {
+                            $.each(response.error, function (field, msg) {
+                                $("#" + field + "Error").text(msg);
+                            });
+                        }
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
