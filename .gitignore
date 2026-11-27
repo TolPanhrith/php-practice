@@ -1,0 +1,23 @@
+
+# Node.js
+node_modules/
+
+# Laravel
+vendor/
+.env
+.env.backup
+
+# Build files
+dist/
+build/
+
+# Logs
+*.log
+
+# IDE
+.vscode/
+.idea/
+
+# Environment files
+.env.*
+!.env.example
